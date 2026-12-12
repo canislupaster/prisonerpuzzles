@@ -1,0 +1,9 @@
+[submodule "pyright"]
+	path = pyright
+	url = https://github.com/canislupaster/pyright
+[submodule "codemirror-lsp-client"]
+	path = codemirror-lsp-client
+	url = https://github.com/canislupaster/codemirror-lsp-client
+[submodule "pocketpy"]
+	path = pocketpy
+	url = https://github.com/canislupaster/pocketpy

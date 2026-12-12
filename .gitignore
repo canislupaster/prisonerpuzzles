@@ -1,0 +1,21 @@
+node_modules/
+dist/
+*.sqlite
+*.sqlite-*
+.env
+.env.*
+!.env.example
+
+# Playwright
+/test-results/
+/playwright-report/
+/blob-report/
+/playwright/.cache/
+/playwright/.auth/
+
+*.tsbuildinfo
+/types/
+
+# these are from vibed scripts/build_pocketpy.ts.
+/shared/pocketpy-generated*.js
+/shared/pocketpy-generated*.wasm

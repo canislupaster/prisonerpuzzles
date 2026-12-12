@@ -1,0 +1,14 @@
+{
+	"name": "scripts",
+	"private": true,
+	"type": "module",
+	"scripts": {
+		"build-pocketpy": "tsx build-pocketpy.ts"
+	},
+	"devDependencies": {
+		"@types/node": "^26.6.2",
+		"shell-quote": "^1.12.0",
+		"tsx": "^4.23.12",
+		"zx": "^8.8.5"
+	}
+}

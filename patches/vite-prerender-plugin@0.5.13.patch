@@ -1,0 +1,40 @@
+# this is mostly for error messages. i forgot what exactly, it's so old.
+# something was very wrong though i assure you.
+
+diff --git a/src/plugins/prerender-plugin.js b/src/plugins/prerender-plugin.js
+index 36e1e98aaefec6369fe022bec37bbe57be918849..3f61c341014d0e75c4741980c4d392212afa6783 100644
+--- a/src/plugins/prerender-plugin.js
++++ b/src/plugins/prerender-plugin.js
+@@ -227,6 +227,10 @@ export function prerenderPlugin({ prerenderScript, renderTarget, additionalPrere
+                     `if (__VITE_IS_MODERN__ && deps && deps.length > 0) {`,
+                     `if (__VITE_IS_MODERN__ && deps && deps.length > 0 && typeof window !== 'undefined') {`,
+                 );
++                s.replace(
++                    `window.dispatchEvent(e);`,
++                    `if (typeof window !== 'undefined') window.dispatchEvent(e);`,
++                );
+                 return {
+                     code: s.toString(),
+                     map: s.generateMap({ hires: true }),
+@@ -365,11 +369,16 @@ export function prerenderPlugin({ prerenderScript, renderTarget, additionalPrere
+                             this.error(message);
+                         }
+ 
+-                        const sourcePath = path.join(
+-                            viteConfig.root,
+-                            source.replace(/^(..\/)*/, ''),
+-                        );
+-                        const sourceContent = await fs.readFile(sourcePath, 'utf-8');
++                        let sourcePath;
++                        let sourceContent;
++                        for (let relativeSource = source;; relativeSource = relativeSource.replace(/^\.\.\//, '')) {
++                            sourcePath = path.resolve(viteConfig.root, relativeSource);
++                            sourceContent = await fs.readFile(sourcePath, 'utf-8').catch(() => null);
++                            if (sourceContent != null || !relativeSource.startsWith('../')) break;
++                        }
++                        if (sourceContent == null) {
++                            return;
++                        }
+ 
+                         // TODO: `line` uses below are off by one with Vite 8, might be a bug?
+                         // Not the end of the world for now though it's annoying.

@@ -1,0 +1,71 @@
+name: Tests & Lint
+
+on:
+  push:
+    branches: [ "main", "dev" ]
+  pull_request:
+    branches: [ "main" ]
+
+concurrency:
+  group: ci-${{ github.ref }}
+  cancel-in-progress: true
+
+env:
+  EM_VERSION: 7.0.3
+  EM_CACHE_FOLDER: 'emsdk-cache'
+
+jobs:
+  lint:
+    runs-on: ubuntu-latest
+
+    steps:
+    - uses: actions/checkout@v7.0.1
+      with:
+        submodules: true
+
+    - name: Setup PNPM
+      uses: pnpm/setup@v3.2.0
+      env:
+        SKIP_BUILD_POCKETPY: 1
+      with:
+        cache: true
+
+    - name: Lint
+      run: pnpm lint
+    
+  test:
+    runs-on: ubuntu-latest
+
+    steps:
+    - uses: actions/checkout@v7.0.1
+      with:
+        submodules: true
+
+    - name: Cache Emscripten SDK
+      uses: actions/cache@v6.1.0
+      with:
+        # this garbage comes from https://github.com/emscripten-core/setup-emsdk/blob/667eb33f24e84e7f362c16d8d7fff0629a73e15e/src/main.ts#L125
+        path: ${{ runner.tool_cache }}/emsdk
+        key: emsdk-${{ runner.os }}-${{ runner.arch }}-${{ env.EM_VERSION }}
+
+    - uses: emscripten-core/setup-emsdk@v15
+      with:
+        version: ${{ env.EM_VERSION }}
+
+    - name: Setup PNPM
+      uses: pnpm/setup@v3.2.0
+      with:
+        cache: true
+
+    - name: Install Playwright browsers
+      run: pnpm playwright install --with-deps
+      
+    - name: Test
+      run: pnpm test
+
+    - uses: actions/upload-artifact@v5.0.0
+      if: ${{ !cancelled() }}
+      with:
+        name: playwright-report
+        path: playwright-report/
+        retention-days: 30

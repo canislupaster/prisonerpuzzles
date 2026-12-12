@@ -1,0 +1,34 @@
+{
+	"extends": "../tsconfig.base.json",
+	"compilerOptions": {
+		"target": "ESNext",
+		"module": "ESNext",
+		"moduleResolution": "Bundler",
+		"lib": [
+			"ESNext",
+			"DOM",
+			"DOM.Iterable"
+		],
+		"types": [
+			"vite/client",
+			"@types/gtag.js"
+		],
+		"jsx": "react-jsx",
+		"jsxImportSource": "preact"
+	},
+	"include": [
+		"./src",
+		"./vite.config.ts"
+	],
+	"references": [
+		{
+			"path": "../codemirror-lsp-client"
+		},
+		{
+			"path": "../shared"
+		},
+		{
+			"path": "../pyright/packages/pyright-internal"
+		}
+	],
+}

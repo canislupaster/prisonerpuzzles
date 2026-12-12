@@ -1,0 +1,12 @@
+{
+	"name": "shared",
+	"private": true,
+	"type": "module",
+	"imports": {
+		"#pocketpy-generated": {
+			"types": "./pocketpy-generated.d.ts",
+			"browser": "./pocketpy-generated-worker.js",
+			"node": "./pocketpy-generated-node.js"
+		}
+	}
+}

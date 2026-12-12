@@ -1,0 +1,7 @@
+// config written by pyright.ts to pyright workspace and parsed in
+// pyright/packages/pyright-internal/src/analyzer/service.ts fyi.
+{
+	"$schema": "../../pyright/packages/vscode-pyright/schemas/pyrightconfig.schema.json",
+	"pythonVersion": "3.14",
+	"typeCheckingMode": "basic"
+}

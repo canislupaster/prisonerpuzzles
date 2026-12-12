@@ -1,0 +1,10 @@
+**/node_modules
+**/dist
+**/*.sqlite
+**/.env
+**/.env.*
+tests
+*.tsbuildinfo
+types
+shared/pocketpy-generated*.js
+shared/pocketpy-generated*.wasm

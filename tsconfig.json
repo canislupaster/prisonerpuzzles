@@ -1,0 +1,22 @@
+{
+	"extends": "./tsconfig.base.json",
+	"compilerOptions": {
+		"moduleResolution": "nodenext",
+		"module": "nodenext",
+		"types": [
+			"@types/node"
+		]
+	},
+	"include": ["./*.ts"],
+	"references": [
+		{
+			"path": "./client"
+		},
+		{
+			"path": "./server"
+		},
+		{
+			"path": "./scripts"
+		}
+	]
+}

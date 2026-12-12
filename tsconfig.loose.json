@@ -1,0 +1,18 @@
+{
+	"compilerOptions": {
+		"useDefineForClassFields": true,
+		"skipLibCheck": true,
+		"allowImportingTsExtensions": true,
+		"isolatedModules": true,
+		"moduleDetection": "force",
+		"composite": true,
+		"declarationDir": "./types",
+		"emitDeclarationOnly": true,
+		"rootDir": ".",
+		"types": [],
+		"paths": {
+			"pyright/*": ["./pyright/packages/pyright-internal/src/*"],
+			"@/*": ["./*"],
+		}
+	},
+}

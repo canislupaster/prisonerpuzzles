@@ -1,0 +1,258 @@
+@reference "style.css";
+
+.cm-editor,
+.python-value {
+  --editor-background: #000;
+  --editor-foreground: #f2f2f2;
+  --editor-bright: #bdbdbd;
+  --editor-muted: #676767;
+  --editor-accent: #abffcd;
+  --editor-selection: #67b6cc3c;
+  --editor-line-highlight: #75bac31c;
+  --editor-magenta: #ff6bd6;
+  --editor-cyan: #62e6ff;
+  --editor-yellow: #ffe66d;
+  --editor-error: #ff5f6d;
+  --editor-cursor: #c1f7ef8b;
+}
+
+.cm-editor {
+  width: 100%;
+  border-radius: 0;
+  outline: none !important;
+  color: var(--editor-foreground);
+  background-color: var(--editor-background);
+  transition: outline 300ms cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+.cm-editor .cm-line-stats {
+  background-color: color-mix(in srgb, var(--editor-accent) calc(var(--line-stats)*100%), transparent);
+}
+
+.cm-editor .cm-stub {
+  @apply bg-mid/20 opacity-80;
+}
+
+.cm-editor.cm-editor-error {
+  color: var(--editor-error);
+}
+
+.cm-editor .cm-scroller {
+  @apply font-mono min-h-52 max-h-[90dvh] text-base;
+}
+
+.cm-editor .cm-content {
+  caret-color: var(--editor-accent);
+}
+
+.base-editor[data-readonly="true"] .cm-editor,
+.base-editor[data-readonly="true"] .cm-scroller,
+.base-editor[data-readonly="true"] .cm-content {
+  cursor: not-allowed;
+}
+
+.base-editor[data-readonly="true"] .cm-cursorLayer {
+  animation: none !important;
+}
+
+.cm-editor .cm-cursor,
+.cm-editor .cm-dropCursor {
+  @apply border-l-(--editor-cursor) border-l-2
+}
+
+.cm-editor .cm-collab-cursor {
+  border-left: 2px solid attr(data-color type(<color>));
+  width: 0;
+  box-sizing:border-box;
+  margin-left: -2px;
+  pointer-events: none;
+}
+
+.cm-editor .cm-collab-member-selection {
+  background-color: alpha(from attr(data-color type(<color>)) / 25%);
+}
+
+.cm-editor .cm-stub-widget {
+  user-select: none;
+  @apply pt-1;
+}
+
+.cm-editor .cm-stub-widget span {
+  user-select: none;
+  @apply text-xl/5 pr-3 py-1 block rounded-tr-2xl w-fit h-fit bg-mid/20 opacity-80 font-display uppercase pl-2;
+}
+
+.cm-editor .cm-collab-member-widget {
+  background-color: attr(data-color type(<color>));
+  user-select: none;
+  @apply font-body text-lg/5 pr-3 py-0.5 block rounded-r-2xl pl-1 w-fit h-fit;
+}
+
+.cm-editor .cm-gutters {
+  @apply border-r border-r-subtle/50;
+  color: var(--editor-muted);
+  background-color: var(--editor-background);
+  padding-left: 3px;
+}
+
+.cm-editor .cm-gutter-breakpoints {
+  width: 1.2em;
+}
+
+.cm-editor .cm-gutter-breakpoints .cm-gutterElement {
+  padding: .1em;
+}
+
+.cm-editor .cm-gutter-breakpoint {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 16px;
+  height: 16px;
+  padding: 0;
+  margin-top: 2px;
+  border: 0;
+  background: transparent;
+  vertical-align: top;
+  cursor: pointer;
+}
+
+.cm-editor .cm-gutter-breakpoint::before {
+  content: "";
+  width: .6em;
+  height: .6em;
+  box-sizing: border-box;
+  border: .1em solid currentColor;
+  border-radius: 50%;
+  color: transparent;
+  /* @apply transition-colors; */
+}
+
+.cm-editor .cm-gutter-breakpoint:hover::before {
+  color: var(--editor-muted);
+}
+
+.cm-editor .cm-gutter-breakpoint-on::before {
+  color: var(--editor-error);
+}
+
+.cm-editor .cm-gutter-breakpoint-on::before {
+  background: var(--editor-error);
+}
+
+.cm-editor .cm-gutter-breakpoint-on:hover::before {
+  color: var(--editor-error);
+  background: transparent;
+}
+
+.cm-editor .cm-foldGutter span[title="Unfold line"] {
+  translate: 0 -1px;
+  display: inline-block;
+}
+
+.cm-editor .cm-foldGutter span[title="Fold line"] {
+  translate: 0 -5px;
+  display: inline-block;
+}
+
+.cm-editor .cm-foldPlaceholder {
+  border: 1px solid var(--editor-muted);
+  border-radius: 0;
+  background-color: var(--editor-line-highlight);
+}
+
+.cm-editor .cm-activeLine {
+  background-color: var(--editor-line-highlight);
+}
+
+.cm-editor .cm-debugger-value {
+  margin-left: 2ch;
+  color: var(--editor-muted);
+  font-style: italic;
+}
+
+.cm-editor .cm-debugger-value::before {
+  content: "# ";
+}
+
+.cm-editor .cm-activeLineGutter {
+  color: var(--editor-foreground);
+  background-color: var(--editor-line-highlight);
+}
+
+.cm-editor .cm-selectionBackground,
+.cm-editor.cm-focused
+  > .cm-scroller
+  > .cm-selectionLayer
+  .cm-selectionBackground {
+  background: var(--editor-selection) !important;
+}
+
+.cm-editor .cm-matchingBracket {
+  background: #31475a8a;
+}
+
+.cm-editor .cm-selectionMatch,
+.cm-editor .cm-searchMatch {
+  outline: 1px solid var(--editor-accent);
+  background-color: var(--editor-selection);
+}
+
+.cm-editor .cm-tooltip {
+  @apply animate-fade-in text-sm p-1.5;
+  animation-duration: 150ms;
+  outline: 2px solid var(--editor-muted);
+  color: var(--editor-foreground);
+  background-color: var(--editor-background);
+}
+
+.cm-editor .cm-lsp-documentation,.cm-tooltip hr {
+  border-color: var(--editor-muted);
+  @apply text-md my-2;
+}
+
+.cm-editor .cm-tooltip.cm-lsp-signature-tooltip:has(.cm-lsp-signature-num) {
+  @apply pl-7;
+}
+
+.cm-editor .cm-tooltip.cm-lsp-signature-tooltip .cm-lsp-signature-num {
+  @apply p-1 pt-1.5;
+}
+
+.cm-editor .cm-diagnostic-error {
+  border-left-color: var(--editor-error);
+}
+
+.cm-editor .cm-diagnostic-warning {
+  border-left-color: var(--editor-yellow);
+}
+
+.cm-editor .cm-diagnostic-info {
+  border-left-color: var(--editor-cyan);
+}
+
+.cm-editor .cm-diagnostic-hint {
+  border-left-color: var(--editor-accent);
+}
+
+.cm-editor .cm-tooltip-autocomplete > ul > li[aria-selected] {
+  color: var(--editor-background);
+  background-color: var(--editor-accent);
+}
+
+.cm-editor .cm-completionIcon {
+  color: var(--editor-accent);
+}
+
+.cm-line-breakpoint {
+  background: alpha(from var(--editor-error) / 10%);
+}
+
+.cm-line-breakpoint.cm-activeLine {
+  background: color-mix(in srgb, var(--editor-error) 10%, var(--editor-line-highlight));
+}
+
+.cm-editor .cm-line-stopped {
+  background: alpha(from var(--editor-yellow) / 15%);
+  box-shadow: inset 3px 0 var(--editor-yellow);
+}

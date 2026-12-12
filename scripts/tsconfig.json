@@ -1,0 +1,10 @@
+{
+	"extends": "../tsconfig.base.json",
+	"compilerOptions": {
+		"target": "esnext",
+		"module": "Preserve",
+		"moduleResolution": "Bundler",
+		"lib": ["ESNext"],
+		"types": ["node"],
+	}
+}

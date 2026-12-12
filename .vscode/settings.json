@@ -1,0 +1,11 @@
+{
+	"editor.wordWrapColumn": 80,
+	"editor.wordWrap": "wordWrapColumn",
+	"dprint.path": "node_modules/dprint/dprint",
+	"[typescriptreact][typescript][javascript][javascriptreact][json][jsonc][jsonl]": {
+		"editor.formatOnSave": true,
+		"editor.defaultFormatter": "dprint.dprint"
+	},
+	"js/ts.experimental.useTsgo": true,
+	"js/ts.tsdk.path": "./node_modules/typescript",
+}

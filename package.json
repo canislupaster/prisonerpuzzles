@@ -1,0 +1,45 @@
+{
+	"name": "prisoner-puzzles",
+	"private": true,
+	"type": "module",
+	"scripts": {
+		"check": "tsc -b",
+		"format": "dprint fmt",
+		"lint": "pnpm check && eslint . && dprint check",
+		"prepare": "pnpm --filter scripts build-pocketpy --if-missing",
+		"test": "pnpm playwright test"
+	},
+	"dependencies": {
+		"zod": "^4.6.7"
+	},
+	"devDependencies": {
+		"@eslint-react/eslint-plugin": "^5.20.0",
+		"@eslint/compat": "2.1.0",
+		"@eslint/js": "^10.0.1",
+		"@playwright/test": "^1.63.0",
+		"@types/esquery": "^1.5.4",
+		"@types/estree": "^1.0.9",
+		"@types/node": "^26.6.2",
+		"@typescript-eslint/utils": "^8.70.0",
+		"dotenv": "^17.4.2",
+		"dprint": "^0.55.2",
+		"eslint": "^10.11.0",
+		"eslint-plugin-better-tailwindcss": "^4.7.0",
+		"eslint-plugin-jsx-a11y-x": "^0.2.0",
+		"eslint-plugin-no-relative-import-paths": "^1.7.3",
+		"esquery": "^1.7.0",
+		"globals": "^17.12.0",
+		"jiti": "^2.7.0",
+		"tailwindcss": "^4.3.3",
+		"typescript": "^6",
+		"typescript-eslint": "^8.70.0"
+	},
+	"packageManager": "pnpm@12.15.0",
+	"devEngines": {
+		"node": {
+			"name": "node",
+			"version": "^26.0.0",
+			"onFail": "download"
+		}
+	}
+}

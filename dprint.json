@@ -1,0 +1,27 @@
+{
+	"lineWidth": 80,
+	"indentWidth": 2,
+	"useTabs": true,
+	"typescript": {
+		"quoteProps": "asNeeded",
+		"bracePosition": "sameLine",
+		"jsxOpeningElement.bracketPosition": "sameLine",
+		"arrowFunction.useParentheses": "preferNone",
+		"jsx.bracketPosition": "sameLine",
+		"binaryExpression.spaceSurroundingBitwiseAndArithmeticOperator": false,
+		"preferSingleLine": true,
+		"jsxAttributes.preferHanging": true,
+		"unionAndIntersectionType.preferHanging": true
+	},
+	"excludes": [
+		"**/*-lock.json",
+		"pyright",
+		"codemirror-lsp-client",
+		"**/*-generated*.*",
+		"pocketpy"
+	],
+	"plugins": [
+		"https://plugins.dprint.dev/typescript-0.96.1.wasm",
+		"https://plugins.dprint.dev/json-0.24.0.wasm"
+	]
+}
